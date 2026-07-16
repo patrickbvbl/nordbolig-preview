@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NordBolig — eksklusive villaer, lejligheder og nybyggeri. Boliger i en klasse for sig.">
+<meta name="theme-color" content="#0a1128">
+<title>NordBolig — Eksklusive boliger i en klasse for sig</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a1128'/><text y='72' x='50' font-size='64' text-anchor='middle' fill='%23c9a227' font-family='serif'>N</text></svg>">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__mark">
+      <svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+        <polyline class="loader__roof" points="20,60 60,26 100,60" fill="none"/>
+        <rect class="loader__house" x="34" y="58" width="52" height="40" fill="none"/>
+      </svg>
+    </div>
+    <div class="loader__word">NORD<span>BOLIG</span></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+</div>
+
+<!-- ============ CURSOR-LYS / progress ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="nav__logo" data-scroll>NORD<span>BOLIG</span></a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#boliger" data-scroll>Boliger</a>
+    <a href="#omraader" data-scroll>Områder</a>
+    <a href="#beregner" data-scroll>Lånberegner</a>
+    <a href="#tal" data-scroll>Om os</a>
+    <a href="#kontakt" data-scroll class="nav__cta">Kontakt</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__media" id="heroMedia">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80" alt="Eksklusiv villa" fetchpriority="high">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow reveal-hero">EJENDOMSMÆGLER · EST. 2026</p>
+    <h1 class="hero__title">
+      <span class="reveal-hero">Boliger i en</span>
+      <span class="reveal-hero"><em>klasse</em> for sig</span>
+    </h1>
+    <p class="hero__sub reveal-hero">Eksklusive villaer, lejligheder og nybyggeri — kurateret med samme omhu som de hjem, vi sælger.</p>
+    <div class="hero__actions reveal-hero">
+      <a href="#boliger" data-scroll class="btn btn--gold">Se boligerne</a>
+      <a href="#kontakt" data-scroll class="btn btn--ghost">Book en vurdering</a>
+    </div>
+  </div>
+  <a href="#boliger" data-scroll class="hero__scroll" aria-label="Scroll ned">
+    <span class="hero__scroll-text">Scroll</span>
+    <span class="hero__scroll-dot"></span>
+  </a>
+</section>
+
+<!-- ============ INTRO / 3D HUS ============ -->
+<section class="intro" id="intro">
+  <div class="intro__text reveal">
+    <p class="section-eyebrow">Velkommen til NordBolig</p>
+    <h2 class="section-title">Design, der matcher boligen</h2>
+    <p class="section-lead">Vi tror på, at oplevelsen af at finde sit hjem skal føles lige så gennemtænkt som arkitekturen selv. Roter modellen — og mærk detaljen.</p>
+    <ul class="intro__list">
+      <li><span>01</span> Kurateret udvalg af eksklusive boliger</li>
+      <li><span>02</span> Personlig rådgivning fra første møde</li>
+      <li><span>03</span> Virtuelle rundvisninger i topkvalitet</li>
+    </ul>
+  </div>
+  <div class="intro__viewer reveal">
+    <div class="viewer3d" id="viewer3d" aria-label="Roterbart 3D-hus. Træk for at rotere.">
+      <div class="viewer3d__hint">Træk for at rotere ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOLIGER ============ -->
+<section class="listings" id="boliger">
+  <div class="listings__head reveal">
+    <div>
+      <p class="section-eyebrow">Aktuelle boliger</p>
+      <h2 class="section-title">Udvalgte adresser</h2>
+    </div>
+    <div class="filters" id="filters">
+      <select data-filter="omraade" aria-label="Område">
+        <option value="">Alle områder</option>
+        <option value="København">København</option>
+        <option value="Nordsjælland">Nordsjælland</option>
+        <option value="Aarhus">Aarhus</option>
+        <option value="Fyn">Fyn</option>
+      </select>
+      <select data-filter="vaerelser" aria-label="Værelser">
+        <option value="">Alle værelser</option>
+        <option value="3">3+ værelser</option>
+        <option value="4">4+ værelser</option>
+        <option value="5">5+ værelser</option>
+      </select>
+      <select data-filter="pris" aria-label="Pris">
+        <option value="">Alle priser</option>
+        <option value="5000000">Under 5 mio.</option>
+        <option value="10000000">Under 10 mio.</option>
+        <option value="20000000">Under 20 mio.</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"><!-- boligkort injiceres af JS --></div>
+  <p class="grid__empty" id="gridEmpty" hidden>Ingen boliger matcher dine filtre. Prøv at justere kriterierne.</p>
+</section>
+
+<!-- ============ OMRÅDER / DANMARKSKORT ============ -->
+<section class="areas" id="omraader">
+  <div class="areas__intro reveal">
+    <p class="section-eyebrow">Hvor drømmer du om at bo?</p>
+    <h2 class="section-title">Udforsk områderne</h2>
+    <p class="section-lead">Klik på et område på kortet og se, hvor mange eksklusive boliger vi har lige nu.</p>
+    <div class="areas__readout" id="areaReadout">
+      <span class="areas__readout-name">Vælg et område</span>
+      <span class="areas__readout-count">Klik på kortet →</span>
+    </div>
+  </div>
+  <div class="areas__map reveal">
+    <!-- Stiliseret Danmarkskort (SVG, klikbare regioner) -->
+    <svg viewBox="0 0 420 460" class="dkmap" id="dkmap" aria-label="Danmarkskort">
+      <g class="dkmap__region" data-area="Nordsjælland">
+        <path d="M250,120 q40,-30 80,-10 q30,25 10,60 q-30,30 -70,15 q-35,-20 -20,-65 z"/>
+        <text x="290" y="145">Nordsjælland</text>
+      </g>
+      <g class="dkmap__region" data-area="København">
+        <path d="M300,180 q35,-5 45,25 q5,35 -30,45 q-40,5 -45,-30 q0,-30 30,-40 z"/>
+        <text x="315" y="215">København</text>
+      </g>
+      <g class="dkmap__region" data-area="Fyn">
+        <path d="M175,235 q45,-15 65,20 q10,40 -30,55 q-45,10 -60,-30 q-8,-32 25,-45 z"/>
+        <text x="205" y="270">Fyn</text>
+      </g>
+      <g class="dkmap__region" data-area="Aarhus">
+        <path d="M110,120 q40,-20 60,20 q15,50 5,110 q-10,40 -50,35 q-45,-8 -45,-70 q0,-80 30,-115 z"/>
+        <text x="105" y="185">Aarhus</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ TAL-TÆLLERE ============ -->
+<section class="stats" id="tal">
+  <div class="stats__grid">
+    <div class="stat reveal"><div class="stat__num" data-count="512" data-suffix="+">0</div><div class="stat__label">Solgte boliger</div></div>
+    <div class="stat reveal"><div class="stat__num" data-count="98" data-suffix="%">0</div><div class="stat__label">Tilfredse kunder</div></div>
+    <div class="stat reveal"><div class="stat__num" data-count="21" data-suffix="">0</div><div class="stat__label">Dage til salg i snit</div></div>
+    <div class="stat reveal"><div class="stat__num" data-count="14" data-suffix="">0</div><div class="stat__label">Mæglere i teamet</div></div>
+  </div>
+</section>
+
+<!-- ============ LÅNBEREGNER ============ -->
+<section class="calc" id="beregner">
+  <div class="calc__intro reveal">
+    <p class="section-eyebrow">Værktøj</p>
+    <h2 class="section-title">Lånberegner</h2>
+    <p class="section-lead">Få et hurtigt overblik over din månedlige ydelse. Træk i skydeknapperne og se grafen reagere live.</p>
+  </div>
+  <div class="calc__panel reveal">
+    <div class="calc__controls">
+      <label class="calc__field">
+        <span class="calc__label">Boligpris <b id="valPris">6.500.000 kr.</b></span>
+        <input type="range" id="rangePris" min="1000000" max="25000000" step="100000" value="6500000">
+      </label>
+      <label class="calc__field">
+        <span class="calc__label">Udbetaling <b id="valUdb">5 %</b></span>
+        <input type="range" id="rangeUdb" min="5" max="40" step="1" value="5">
+      </label>
+      <label class="calc__field">
+        <span class="calc__label">Rente <b id="valRente">4,0 %</b></span>
+        <input type="range" id="rangeRente" min="1" max="8" step="0.1" value="4">
+      </label>
+      <label class="calc__field">
+        <span class="calc__label">Løbetid <b id="valAar">30 år</b></span>
+        <input type="range" id="rangeAar" min="5" max="30" step="1" value="30">
+      </label>
+    </div>
+    <div class="calc__result">
+      <div class="calc__monthly">
+        <span>Måndlig ydelse</span>
+        <strong id="valYdelse">— kr.</strong>
+        <small id="valLaan">Lånebehov: —</small>
+      </div>
+      <svg class="calc__chart" id="calcChart" viewBox="0 0 320 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="calcFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(201,162,39,.45)"/>
+            <stop offset="100%" stop-color="rgba(201,162,39,0)"/>
+          </linearGradient>
+        </defs>
+        <path id="calcArea" fill="url(#calcFill)" d=""></path>
+        <path id="calcLine" fill="none" stroke="#c9a227" stroke-width="2.5" d=""></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contact" id="kontakt">
+  <div class="contact__intro reveal">
+    <p class="section-eyebrow">Lad os tale sammen</p>
+    <h2 class="section-title">Book en uforpligtende vurdering</h2>
+    <p class="section-lead">Udfyld formularen, så vender en af vores mæglere tilbage inden for 24 timer.</p>
+    <ul class="contact__meta">
+      <li>✆ +45 70 20 30 40</li>
+      <li>✉ hej@nordbolig.dk</li>
+      <li>⌖ Bredgade 12, 1260 København K</li>
+    </ul>
+  </div>
+  <form class="contact__form reveal" id="contactForm" novalidate>
+    <div class="field"><input type="text" id="cName" required><label for="cName">Navn</label><i></i></div>
+    <div class="field"><input type="email" id="cMail" required><label for="cMail">E-mail</label><i></i></div>
+    <div class="field"><input type="tel" id="cPhone"><label for="cPhone">Telefon</label><i></i></div>
+    <div class="field"><textarea id="cMsg" rows="3" required></textarea><label for="cMsg">Fortæl om din bolig</label><i></i></div>
+    <button type="submit" class="btn btn--gold btn--block" id="cSubmit">Send besked</button>
+    <p class="contact__note" id="formNote" hidden>Tak! Dette er et demo-preview — beskeden sendes ikke rigtigt endnu.</p>
+  </form>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__brand">NORD<span>BOLIG</span></div>
+  <p>Eksklusive boliger i en klasse for sig · © 2026 NordBolig ApS</p>
+  <p class="footer__demo">Demo-preview bygget til NordBolig · billeder via Unsplash</p>
+</footer>
+
+<!-- ============ BOLIG-OVERLAY (blød "side"-overgang) ============ -->
+<div class="detail" id="detail" aria-hidden="true">
+  <button class="detail__close" id="detailClose" aria-label="Luk">✕</button>
+  <div class="detail__inner" id="detailInner"><!-- injiceres af JS --></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
